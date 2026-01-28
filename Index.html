@@ -1,0 +1,644 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Promosi Diri - Landing Page</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      }
+
+      :root {
+        --primary-blue: #1e3a8a;
+        --secondary-blue: #3b82f6;
+        --light-blue: #dbeafe;
+        --white: #ffffff;
+        --gray: #f8fafc;
+      }
+
+      body {
+        background-color: var(--gray);
+        color: #333;
+        line-height: 1.6;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      /* Header */
+      header {
+        background-color: var(--white);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        position: fixed;
+        width: 100%;
+        z-index: 1000;
+      }
+
+      .navbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20px 0;
+      }
+
+      .logo {
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--primary-blue);
+        text-decoration: none;
+      }
+
+      .nav-links {
+        display: flex;
+        list-style: none;
+      }
+
+      .nav-links li {
+        margin-left: 30px;
+      }
+
+      .nav-links a {
+        text-decoration: none;
+        color: #333;
+        font-weight: 500;
+        transition: color 0.3s;
+      }
+
+      .nav-links a:hover {
+        color: var(--secondary-blue);
+      }
+
+      /* Hero Section */
+      .hero {
+        padding: 150px 0 100px;
+        background: linear-gradient(
+          135deg,
+          var(--light-blue) 0%,
+          var(--white) 100%
+        );
+        display: flex;
+        align-items: center;
+      }
+
+      .hero-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+
+      .hero-text {
+        flex: 1;
+        min-width: 300px;
+        padding-right: 40px;
+      }
+
+      .hero-text h1 {
+        font-size: 3rem;
+        margin-bottom: 20px;
+        color: var(--primary-blue);
+      }
+
+      .hero-text p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        color: #555;
+      }
+
+      .profile-section {
+        flex: 1;
+        min-width: 300px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .profile-img-container {
+        width: 300px;
+        height: 300px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 8px solid var(--white);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        position: relative;
+      }
+
+      #profileImage {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .img-placeholder {
+        width: 100%;
+        height: 100%;
+        background-color: var(--secondary-blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.2rem;
+        text-align: center;
+        padding: 20px;
+      }
+
+      /* Social Media Section */
+      .social-media {
+        padding: 80px 0;
+        background-color: var(--white);
+      }
+
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        color: var(--primary-blue);
+        font-size: 2.5rem;
+      }
+
+      .social-icons {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+
+      .social-icon {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-decoration: none;
+        transition: transform 0.3s;
+        width: 150px;
+      }
+
+      .social-icon:hover {
+        transform: translateY(-10px);
+      }
+
+      .icon-circle {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 15px;
+        font-size: 2.5rem;
+        color: white;
+      }
+
+      .whatsapp {
+        background-color: #25d366;
+      }
+
+      .facebook {
+        background-color: #1877f2;
+      }
+
+      .instagram {
+        background: linear-gradient(
+          45deg,
+          #405de6,
+          #5851db,
+          #833ab4,
+          #c13584,
+          #e1306c,
+          #fd1d1d
+        );
+      }
+
+      .social-icon span {
+        font-weight: 600;
+        color: #333;
+      }
+
+      /* Background Customizer */
+      .customizer {
+        padding: 80px 0;
+        background-color: var(--gray);
+      }
+
+      .customizer-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        justify-content: center;
+      }
+
+      .customizer-option {
+        background-color: var(--white);
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        width: 300px;
+        text-align: center;
+      }
+
+      .customizer-option h3 {
+        margin-bottom: 20px;
+        color: var(--primary-blue);
+      }
+
+      .color-options {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-bottom: 20px;
+      }
+
+      .color-option {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 3px solid transparent;
+        transition: border 0.3s;
+      }
+
+      .color-option:hover,
+      .color-option.active {
+        border: 3px solid var(--primary-blue);
+      }
+
+      .blue-white {
+        background: linear-gradient(
+          135deg,
+          var(--primary-blue) 50%,
+          var(--white) 50%
+        );
+      }
+
+      .light-blue {
+        background-color: var(--light-blue);
+      }
+
+      .white {
+        background-color: var(--white);
+        border: 1px solid #ddd;
+      }
+
+      .btn {
+        display: inline-block;
+        padding: 12px 30px;
+        background-color: var(--secondary-blue);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 1rem;
+        font-weight: 600;
+        transition: background-color 0.3s;
+        text-decoration: none;
+      }
+
+      .btn:hover {
+        background-color: var(--primary-blue);
+      }
+
+      .upload-btn {
+        background-color: #4caf50;
+        margin-top: 15px;
+        width: 100%;
+      }
+
+      .upload-btn:hover {
+        background-color: #3d8b40;
+      }
+
+      input[type="file"] {
+        display: none;
+      }
+
+      /* Footer */
+      footer {
+        background-color: var(--primary-blue);
+        color: white;
+        padding: 40px 0;
+        text-align: center;
+      }
+
+      .footer-content p {
+        margin-bottom: 10px;
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          padding: 15px 0;
+        }
+
+        .nav-links {
+          margin-top: 20px;
+        }
+
+        .nav-links li {
+          margin: 0 10px;
+        }
+
+        .hero {
+          padding: 180px 0 60px;
+        }
+
+        .hero-text,
+        .profile-section {
+          padding: 0;
+          text-align: center;
+        }
+
+        .hero-text h1 {
+          font-size: 2.5rem;
+        }
+
+        .social-icon {
+          width: 120px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <div class="container">
+        <nav class="navbar">
+          <a href="#" class="logo">Mikhel</a>
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#social">Media Sosial</a></li>
+            <li><a href="#customizer">Kustomisasi</a></li>
+            <li><a href="#contact">Kontak</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-text">
+            <h1>Halo, Saya <span id="name">Mikhel</span></h1>
+            <p>
+              Saya seorang profesional dengan pengalaman di berbagai bidang.
+              Landing page ini dibuat untuk memperkenalkan diri dan memudahkan
+              Anda menghubungi saya melalui berbagai platform media sosial.
+            </p>
+            <p>
+              Saya terbuka untuk peluang kerjasama, proyek freelance, dan
+              jaringan profesional. Jangan ragu untuk menghubungi saya melalui
+              salah satu platform di bawah.
+            </p>
+            <a href="#social" class="btn">Hubungi Saya</a>
+          </div>
+          <div class="profile-section">
+            <div class="profile-img-container">
+              <!-- Gambar profil akan ditampilkan di sini -->
+              <div class="img-placeholder" id="imgPlaceholder">
+                <span>Unggah foto Anda di bagian kustomisasi</span>
+              </div>
+              <img id="profileImage" style="display: none" alt="Foto Profil" />
+            </div>
+            <p>Foto Profil</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="social-media" id="social">
+      <div class="container">
+        <h2 class="section-title">Hubungi Saya</h2>
+        <div class="social-icons">
+          <a
+            href="https://wa.me/6285136863161"
+            target="_blank"
+            class="social-icon"
+          >
+            <div class="icon-circle whatsapp">
+              <i class="fab fa-whatsapp"></i>
+            </div>
+            <span>WhatsApp</span>
+          </a>
+          <a
+            href="https://facebook.com/laice laice"
+            target="_blank"
+            class="social-icon"
+          >
+            <div class="icon-circle facebook">
+              <i class="fab fa-facebook-f"></i>
+            </div>
+            <span>Facebook</span>
+          </a>
+          <a
+            href="https://instagram.com/kellaja"
+            target="_blank"
+            class="social-icon"
+          >
+            <div class="icon-circle instagram">
+              <i class="fab fa-instagram"></i>
+            </div>
+            <span>Instagram</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customizer Section -->
+    <section class="customizer" id="customizer">
+      <div class="container">
+        <h2 class="section-title">Kustomisasi Halaman</h2>
+        <div class="customizer-container">
+          <div class="customizer-option">
+            <h3>Ubah Warna Background</h3>
+            <div class="color-options">
+              <div
+                class="color-option blue-white active"
+                data-color="blue-white"
+              ></div>
+              <div
+                class="color-option light-blue"
+                data-color="light-blue"
+              ></div>
+              <div class="color-option white" data-color="white"></div>
+            </div>
+            <p>Pilih tema warna untuk background halaman</p>
+          </div>
+
+          <div class="customizer-option">
+            <h3>Unggah Foto Diri</h3>
+            <p>Unggah foto Anda untuk ditampilkan di halaman profil</p>
+            <label for="photoUpload" class="btn upload-btn">
+              <i class="fas fa-upload"></i> Pilih Foto
+            </label>
+            <input type="file" id="photoUpload" accept="image/*" />
+            <button
+              id="resetPhoto"
+              class="btn"
+              style="margin-top: 10px; background-color: #f44336"
+            >
+              Reset Foto
+            </button>
+          </div>
+
+          <div class="customizer-option">
+            <h3>Ubah Nama</h3>
+            <p>Masukkan nama Anda untuk ditampilkan di halaman</p>
+            <input
+              type="text"
+              id="nameInput"
+              placeholder="Masukkan nama Anda"
+              style="
+                width: 100%;
+                padding: 10px;
+                margin-bottom: 15px;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+              "
+            />
+            <button id="updateName" class="btn">Perbarui Nama</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+      <div class="container">
+        <div class="footer-content">
+          <p>Landing Page Promosi Diri</p>
+          <p>Dibuat dengan HTML, CSS, dan JavaScript</p>
+          <p>© 2023 Semua hak dilindungi</p>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      // Fungsi untuk mengubah background
+      document.querySelectorAll(".color-option").forEach((option) => {
+        option.addEventListener("click", function () {
+          // Hapus kelas active dari semua opsi
+          document.querySelectorAll(".color-option").forEach((opt) => {
+            opt.classList.remove("active");
+          });
+
+          // Tambahkan kelas active ke opsi yang diklik
+          this.classList.add("active");
+
+          // Ambil nilai warna dari data attribute
+          const color = this.getAttribute("data-color");
+
+          // Ubah background hero section berdasarkan pilihan
+          const heroSection = document.querySelector(".hero");
+
+          if (color === "blue-white") {
+            heroSection.style.background =
+              "linear-gradient(135deg, var(--light-blue) 0%, var(--white) 100%)";
+          } else if (color === "light-blue") {
+            heroSection.style.background = "var(--light-blue)";
+          } else if (color === "white") {
+            heroSection.style.background = "var(--white)";
+          }
+        });
+      });
+
+      // Fungsi untuk mengunggah foto
+      const photoUpload = document.getElementById("photoUpload");
+      const profileImage = document.getElementById("profileImage");
+      const imgPlaceholder = document.getElementById("imgPlaceholder");
+      const resetPhotoBtn = document.getElementById("resetPhoto");
+
+      photoUpload.addEventListener("change", function (e) {
+        if (e.target.files && e.target.files[0]) {
+          const reader = new FileReader();
+
+          reader.onload = function (e) {
+            // Tampilkan gambar
+            profileImage.src = e.target.result;
+            profileImage.style.display = "block";
+            imgPlaceholder.style.display = "none";
+
+            // Simpan ke localStorage
+            localStorage.setItem("profilePhoto", e.target.result);
+          };
+
+          reader.readAsDataURL(e.target.files[0]);
+        }
+      });
+
+      // Fungsi untuk reset foto
+      resetPhotoBtn.addEventListener("click", function () {
+        profileImage.style.display = "none";
+        imgPlaceholder.style.display = "flex";
+        localStorage.removeItem("profilePhoto");
+        photoUpload.value = "";
+      });
+
+      // Fungsi untuk mengubah nama
+      const nameInput = document.getElementById("nameInput");
+      const updateNameBtn = document.getElementById("updateName");
+      const nameElement = document.getElementById("name");
+
+      updateNameBtn.addEventListener("click", function () {
+        const newName = nameInput.value.trim();
+        if (newName) {
+          nameElement.textContent = newName;
+          localStorage.setItem("userName", newName);
+          nameInput.value = "";
+          alert("Nama berhasil diperbarui!");
+        } else {
+          alert("Masukkan nama terlebih dahulu!");
+        }
+      });
+
+      // Fungsi untuk memuat data dari localStorage saat halaman dimuat
+      window.addEventListener("DOMContentLoaded", function () {
+        // Muat foto profil dari localStorage jika ada
+        const savedPhoto = localStorage.getItem("profilePhoto");
+        if (savedPhoto) {
+          profileImage.src = savedPhoto;
+          profileImage.style.display = "block";
+          imgPlaceholder.style.display = "none";
+        }
+
+        // Muat nama dari localStorage jika ada
+        const savedName = localStorage.getItem("userName");
+        if (savedName) {
+          nameElement.textContent = savedName;
+        }
+
+        // Isi input nama dengan nama yang tersimpan
+        nameInput.value = savedName || "John Doe";
+      });
+
+      // Smooth scroll untuk navigasi
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", function (e) {
+          e.preventDefault();
+
+          const targetId = this.getAttribute("href");
+          if (targetId === "#") return;
+
+          const targetElement = document.querySelector(targetId);
+          if (targetElement) {
+            window.scrollTo({
+              top: targetElement.offsetTop - 80,
+              behavior: "smooth",
+            });
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
